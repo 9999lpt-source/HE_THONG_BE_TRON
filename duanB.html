@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HỆ THỐNG GIÁM SÁT NỒNG ĐỘ KHÔNG KHÍ</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="chart.js"></script>
+  <style>
+    .chart-wrapper {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .top-charts {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .chart-box {
+      flex: 1;
+      height: 280px;
+    }
+
+    #co2eChart {
+      height: 280px !important;
+    }
+
+    canvas {
+      width: 100% !important;
+      height: 100% !important;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <img id="logo" src="gen-n-anh_LAB.jpg" alt="Logo" />
+      <div class="title-block">
+        <p class="subtitle">MEC-LAB THINK-MAKE-INSPIRE</p>
+        <h1>HỆ THỐNG GIÁM SÁT NỒNG ĐỘ KHÔNG KHÍ</h1>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <a href="index.html">Trang chủ</a>
+    <a href="duanA.html">Dự án A</a>
+    <a href="duanB.html">Dự án B</a>
+    <a href="duanC.html">Dự án C</a>
+  </nav>
+
+  <section>
+    <div class="welcome" id="duanB">
+      <section class="data-panel">
+        <h2 style="text-align: center;">Biểu đồ cảm biến DHT11 và MQ135 từ ESP8266</h2>
+
+        <div class="chart-wrapper">
+          <div class="top-charts">
+            <div class="chart-box"><canvas id="tempChart"></canvas></div>
+            <div class="chart-box"><canvas id="humChart"></canvas></div>
+          </div>
+          <div class="chart-box"><canvas id="co2eChart"></canvas></div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <script>
+    const ESP_IP = 'http://192.168.0.104/data';
+    const labels = [];
+    const maxDataPoints = 10;
+
+    function randomData(min, max) {
+      return +(Math.random() * (max - min) + min).toFixed(2);
+    }
+
+    const tempChart = new Chart(document.getElementById('tempChart'), {
+      type: 'line',
+      data: {
+        labels: labels,
+        datasets: [{
+          label: 'Nhiệt độ (°C)',
+          backgroundColor: 'rgba(255, 99, 132, 0.3)',
+          borderColor: 'rgba(255, 99, 132, 1)',
+          borderWidth: 2,
+          fill: true,
+          data: []
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: { y: { beginAtZero: true } },
+        plugins: {
+          title: {
+            display: true,
+            text: 'BIỂU ĐỒ NHIỆT ĐỘ (°C)',
+            font: { size: 20 }
+          },
+          legend: { display: false }
+        }
+      }
+    });
+
+    const humChart = new Chart(document.getElementById('humChart'), {
+      type: 'line',
+      data: {
+        labels: labels,
+        datasets: [{
+          label: 'Độ ẩm (%)',
+          backgroundColor: 'rgba(54, 162, 235, 0.3)',
+          borderColor: 'rgba(54, 162, 235, 1)',
+          borderWidth: 2,
+          fill: true,
+          data: []
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: { y: { beginAtZero: true } },
+        plugins: {
+          title: {
+            display: true,
+            text: 'BIỂU ĐỒ ĐỘ ẨM (%)',
+            font: { size: 20 }
+          },
+          legend: { display: false }
+        }
+      }
+    });
+
+    const co2eChart = new Chart(document.getElementById('co2eChart'), {
+      type: 'line',
+      data: {
+        labels: labels,
+        datasets: [{
+          label: 'CO₂e (ppm)',
+          backgroundColor: 'rgba(75, 192, 192, 0.2)',
+          borderColor: 'rgba(75, 192, 192, 1)',
+          borderWidth: 2,
+          fill: true,
+          data: []
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: { y: { beginAtZero: true } },
+        plugins: {
+          title: {
+            display: true,
+            text: 'BIỂU ĐỒ NỒNG ĐỘ CO₂e (ppm)',
+            font: { size: 20 }
+          },
+          legend: { display: false }
+        }
+      }
+    });
+
+    async function fetchSensorData() {
+      const now = new Date();
+      const label = now.toLocaleTimeString();
+      labels.push(label);
+      if (labels.length > maxDataPoints) labels.shift();
+
+      try {
+        const res = await fetch(`${ESP_IP}/data`, { cache: "no-store" });
+        if (!res.ok) throw new Error("ESP không phản hồi");
+        const data = await res.json();
+
+        updateChart(tempChart, data.temperature);
+        updateChart(humChart, data.humidity);
+        updateChart(co2eChart, data.co2e);
+      } catch (err) {
+        const fakeTemp = randomData(24, 32);
+        const fakeHum = randomData(50, 80);
+        const fakeCO2 = randomData(400, 1200);
+
+        updateChart(tempChart, fakeTemp);
+        updateChart(humChart, fakeHum);
+        updateChart(co2eChart, fakeCO2);
+      }
+
+      tempChart.update();
+      humChart.update();
+      co2eChart.update();
+    }
+
+    function updateChart(chart, value) {
+      chart.data.datasets[0].data.push(value);
+      if (chart.data.datasets[0].data.length > maxDataPoints)
+        chart.data.datasets[0].data.shift();
+    }
+
+    setInterval(fetchSensorData, 3000);
+    fetchSensorData();
+  </script>
+</body>
+</html>

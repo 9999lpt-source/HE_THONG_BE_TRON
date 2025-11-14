@@ -1,0 +1,351 @@
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --color-main: #007BFF;
+    --bg-main: #f0f0f0;
+    --bg-frame: #ffffff;
+    --color-btn: #ffffff;
+    --color-btn-dis: #000000;
+    --bg-btn-on: #04D947;
+    --bg-btn-0ff:  #D90404;
+    --bg-btn-dis: #8C8C8C;
+    --border-input: #cccccc;
+    --border-input-focus: #007BFF;
+    --color-tube: #0000ff;
+    --bg-report: #000000;
+    --color-report: #00ff00;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: var(--bg-main);
+    user-select: none;
+}
+
+nav {
+    background-color: #007BFF;
+    padding: 10px 20px;
+}
+  
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-right: 15px;
+}
+  
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* ===== DINH DANG CAC NUT ===== */
+button {
+    color: var(--color-btn);
+    border: none;
+    border-radius: 8px;
+    padding: 8px;
+    margin: 8px;
+    font-size: 16px;
+    text-align: center;
+    font-weight: bold;
+    transition: 0.2s;
+}
+button.on {background-color: var(--bg-btn-on);}
+button.off {background-color: var(--bg-btn-0ff);}
+button.dis {background-color: var(--bg-btn-dis); color: var(--color-btn-dis); opacity: 0.6; pointer-events: none;}
+button:hover {transform: scale(1.1);}
+button:active {transform: scale(0.9);}
+
+/* ===== DINH DANG CAC INPUT ===== */
+input {
+    padding: 4px;
+    border: 2px solid var(--border-input);
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+/* ===== DINH DANG CAC TIEU DE ===== */
+.title-mode, .title-mixing, .title-ratio {
+    margin: 8px 0;
+}
+
+input:focus, input:hover {
+    outline: none;
+    border: 2px solid var(--border-input-focus);
+}
+
+/* =============== HEADER =============== */
+header {
+    display: flex;
+    align-items: center;
+    background-color: var(--bg-frame);
+    color: var(--color-main);
+    padding: 10px 20px;
+}
+
+header #logo {
+    height: 80px;
+    width: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--color-main);
+    margin-right: 15px;
+}
+
+nav {
+  background-color: var(--color-main);
+  padding: 10px 20px;
+}
+
+section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* =============== KHUNG CHINH =============== */
+#container {
+    position: relative;
+    padding: 0;
+    margin-top: 32px;
+    width: 1220px;
+    height: 450px;
+    max-width: 100%;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: space-around;
+}
+
+/* ===== cac khung phu ===== */
+.frame {
+    width: 600px;
+    max-width: 100%;
+    height: 100%;
+    background: var(--bg-frame);
+    border: 2px solid var(--color-main);
+    border-radius: 16px;
+    padding: 16px;
+    overflow: hidden;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.frame.off { opacity: 0.6; pointer-events: none;}
+
+/* =============== KHUNG DIEU KHIEN =============== */
+.frame.controls {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+}
+
+.control {
+    height: 150px;
+     /* border: 2px solid var(--color-main); */
+}
+
+/* ===== khung dieu khien che do ===== */
+.control.mode {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.mode-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid var(--color-main);
+}
+
+/* ===== khung dieu khien thong so ===== */
+.control.mixing {
+    display: flex;
+    flex-direction: row;
+    justify-content: start;
+    align-items: center;
+    gap: 16px;
+}
+
+.mixing-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border: 2px solid var(--color-main);
+    padding: 16px 8px;
+}
+
+.input-mixing {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+}
+
+.unit-mixing { font-size: large; font-weight: bold;}
+
+/* ===== khung dieu khien ti le ===== */
+.control.ratio {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.ratio-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid var(--color-main);
+    padding: 16px 8px;
+}
+
+.title-ratio {text-align: center;}
+.unit-ratio { font-size: large; font-weight: bold;}
+
+/* nut setup va run */
+#run-setup-btn {border: none; padding: 0;}
+#btn-run, #btn-setup {
+    width: 120px;
+    height: 50px;
+}
+
+
+
+
+/* =============== KHUNG HIEN THI =============== */
+.frame.display {
+    position: relative;
+    padding: 0px;
+}
+
+/* dinh dang cac be nuoc */
+.tank {
+    position: absolute;
+    border: 2px solid var(--color-main);
+    height: 120px;
+    width: 150px;
+    background-color: var(--bg-frame);
+}
+
+#tank-a, #tank-b, #tank-c {top: 16px;}
+#tank-a:hover, #tank-b:hover, #tank-c:hover {
+    transform: scale(1.05, 1.05);
+    transition: 0.2s;
+}
+#tank-b:hover{
+    transform: scale(1.05, 1.05) translateX(-50%);
+    transition: 0.2s;
+}
+#tank-b, #tank-e {left: 50%; transform: translateX(-50%);}
+#tank-a {left: 16px;}
+#tank-c {right: 16px;}
+#tank-e {bottom: 16px; width: 450px}
+#tank-d {
+    height: 60px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.lv-water, .title-tank, .percent {position: absolute;}
+
+.title-tank {
+    top: 0px;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 4px;
+}
+
+.percent {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0px;
+}
+
+@keyframes wave{
+    0%, 100%{
+        border-top-left-radius: 100% 10px;
+        border-top-right-radius: 0% 0px;
+    }
+    50%{
+        border-top-left-radius: 0% 0px;
+        border-top-right-radius: 100% 10px;
+    }
+}
+
+.lv-water {
+    bottom: 0px; left: 0px;
+    width: 100%;
+    height: 50%;
+    background: linear-gradient(to bottom, #0ff, #00f);
+    animation: wave 2s linear infinite;
+}
+
+@keyframes mix{
+    0%, 100%{
+        border-top-left-radius: 100% 20px;
+        border-top-right-radius: 0% 0px;
+        background: linear-gradient(to top, #00f, #0ff);
+    }
+    50%{
+        border-top-left-radius: 0% 0px;
+        border-top-right-radius: 100% 20px;
+        background: linear-gradient(to top, #0ff, #00f);
+    }
+}
+
+#lv-water-e.mixing {
+    animation: mix 0.5s linear infinite;
+}
+
+/* dinh dang cac ong nuoc */
+.tubes {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.tube {
+    position: absolute;
+    border: 1px solid var(--color-tube);
+    width: 20px;
+}
+
+.tube.on {background-color: var(--color-tube);}
+
+#tube-b-d, #tube-d-e, #tube-e-out {left: 50%; transform: translate(-50%);}
+#tube-a-d {top: 10%; left: 30%; height: 50%; transform: rotateZ(-45deg);}
+#tube-c-d {top: 10%; right: 30%; height: 50%; transform: rotateZ(45deg);}
+#tube-b-d {top: 10%; height: 40%;}
+#tube-d-e {top: 50%; height: 25%;}
+#tube-e-out {bottom: -10px; height: 25%;}
+
+/* =============== KHUNG NOI =============== */
+.frame.float {
+    position: absolute;
+    width: 700px;
+    height: 100%;
+    top: 0px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    justify-content:space-evenly;
+    align-items: center;
+    transition: 0.5s;
+}
+
+.float.hide {display: none;}
+
+.btn-chart {
+    padding: 8px 32px;
+}

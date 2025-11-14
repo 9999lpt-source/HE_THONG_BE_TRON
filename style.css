@@ -1,0 +1,136 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f0f0f0;
+  }
+  /* Tiêu đề màu trắng, chữ xanh */
+  header {
+    background-color: white;
+    color: #007BFF;
+    padding: 10px 20px;
+  }
+  
+  header .header-content {
+    display: flex;
+    align-items: center;
+  }
+  
+  #logo {
+    height: 80px;
+    width: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 15px;
+  }
+  
+  /* Thanh menu màu cũ (#007BFF), chữ trắng */
+  nav {
+    background-color: #007BFF;
+    padding: 10px 20px;
+  }
+  
+  nav a {
+    color: white;
+    text-decoration: none;
+    margin-right: 15px;
+  }
+  
+  nav a:hover {
+    text-decoration: underline;
+  }
+  
+  section {
+    padding: 20px;
+  }
+  
+  .welcome {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+  }
+  
+  .gallery img {
+    max-width: 200px;
+    margin: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+  }
+  #duanB{
+    height: 400px;
+  }
+  .title-block {
+    display: flex;
+    flex-direction: column;
+    margin-left: 15px;
+  }
+  
+  .subtitle {
+    font-size: 14px;
+    font-weight: bold;
+    color: #c5832c;
+    margin: 0;
+    padding: 0;
+  }
+  
+  .title-block h1 {
+    font-size: 3Opx; /* nhỏ hơn, cỡ 1/2 logo */
+    margin: 0;
+    padding: 0;
+  }
+  nav a {
+    color: white;
+    background-color: transparent;
+    padding: 10px 15px;
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .data-panel {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    margin-top: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  }
+  /*khung số liệu esp*/
+  .data-boxes {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 20px;
+  }
+  
+  .data-box {
+    background: #f5f5f5;
+    padding: 15px 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 8px rgba(0,0,0,0.05);
+    min-width: 150px;
+  }
+  
+  .data-box p {
+    margin: 0;
+    font-weight: bold;
+    color: #007BFF;
+  }
+  
+  .data-box h3 {
+    margin: 10px 0 0;
+    font-size: 28px;
+    color: #333;
+  }
+  .form-container {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  padding: 20px;
+}
+
+.form-left, .form-right {
+  flex: 1;
+  min-width: 320px;
+  max-width: 500px;
+}

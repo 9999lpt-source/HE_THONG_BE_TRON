@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DỰ ÁN ĐIỀU KHIỂN VÀ GIÁM SÁT HỆ THỐNG TRỘN</title>
+    <link rel="stylesheet" href="projecta.css">
+    <script src="chart.js"></script>
+</head>
+<body>
+
+    <header>
+        <img src="gen-n-anh_LAB.jpg" alt="Logo" id="logo">
+        <div id="header-content">
+            <p id="memc">MEC-LAB THINK-MAKE-INSPIRE</p>
+            <h1 id="title-he-thong-tron">GIÁM SÁT VÀ ĐIỀU KHIỂN HỆ THỐNG BỂ TRỘN</h1>
+        </div>
+    </header>
+
+    <nav>
+        <!-- <a href="index.html">Trang chủ</a>
+        <a href="duanA.html">Dự án A</a>
+        <a href="duanB.html">Dự án B</a>
+        <a href="duanC.html">Dự án C</a> -->
+    </nav>
+
+    <section>
+        <div id="container">
+    
+            <!-- =============== KHUNG ĐIỀU KHIỂN =============== -->
+            <div class="frame controls" id="frame-controls">
+
+                <!-- ===== DIEU KHIEN CHE DO ===== -->
+                <div class="control mode">
+                    <!-- che do be A -->
+                    <div class="mode-content">
+                        <h2 class="title-mode">BỂ A</h2>
+                        <div id="button-mode">
+                            <button class="btn auto on" id="btn-auto-a">AUTO</button>
+                            <button class="btn pump off" id="btn-pump-a">PUMP</button>
+                        </div>
+                    </div>
+                    <!-- che do be B -->
+                    <div class="mode-content">
+                        <h2 class="title-mode">BỂ B</h2>
+                        <div id="button-mode">
+                            <button class="btn auto on" id="btn-auto-b">AUTO</button>
+                            <button class="btn pump off" id="btn-pump-b">PUMP</button>
+                        </div>
+                    </div>
+                    <!-- che do be C -->
+                    <div class="mode-content">
+                        <h2 class="title-mode">BỂ C</h2>
+                        <div id="button-mode">
+                            <button class="btn auto on" id="btn-auto-c">AUTO</button>
+                            <button class="btn pump off" id="btn-pump-c">PUMP</button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- ===== DIEU KHIEN TRON ===== -->
+                <div class="control mixing">
+
+                    <div class="mixing-content">
+                        <h2 class="title-mixing">THỜI GIAN TRỘN</h2>
+                        <div class="input-mixing">
+                            <input type="number" class="input-mixing-content" id="input-time-mixing" placeholder="10" max="500" min="0" value="10">
+                            <span class="unit-mixing">giây</span>
+                        </div>
+                    </div>
+
+                    <div class="mixing-content">
+                        <h2 class="title-mixing">TỐC ĐỘ TRỘN</h2>
+                        <div class="input-mixing">
+                            <input type="number" class="input-mixing-content" id="input-speed-mixing" placeholder="100" max="1500" min="100" value="100">
+                            <span class="unit-mixing">vòng/phút</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- ===== DIEU KHIEN TI LE ===== -->
+                <div class="control ratio">
+                    <!-- ti le be A -->
+                    <div class="ratio-content">
+                        <h2 class="title-ratio">BỂ A</h2>
+                        <div class="input-ratio">
+                            <input type="number" class="input-ratio-content" id="input-ratio-a" placeholder="500" max="500" min="0" value="500">
+                            <span class="unit-ratio">lít</span>
+                        </div>
+                    </div>
+                    <!-- ti le be B -->
+                    <div class="ratio-content">
+                        <h2 class="title-ratio">BỂ B</h2>
+                        <div class="input-ratio">
+                            <input type="number" class="input-ratio-content" id="input-ratio-b" placeholder="500" max="500" min="0" value="500">
+                            <span class="unit-ratio">lít</span>
+                        </div>
+                    </div>
+                    <!-- ti le be C -->
+                    <div class="ratio-content">
+                        <h2 class="title-ratio">BỂ C</h2>
+                        <div class="input-ratio">
+                            <input type="number" class="input-ratio-content" id="input-ratio-c" placeholder="500" max="500" min="0" value="500">
+                            <span class="unit-ratio">lít</span>
+                        </div>
+                    </div>
+
+                    <div class="ratio-content" id="run-setup-btn">
+                        <!-- <button class="btn setup off" id="btn-setup">Setup</button> -->
+                        <button class="btn run off" id="btn-run">Run</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- =============== KHUNG HIỂN THỊ =============== -->
+            <div class="frame display" id="frame-display">
+                <div class="tubes">
+                    <div class="tube" id="tube-a-d"></div>
+                    <div class="tube" id="tube-b-d"></div>
+                    <div class="tube" id="tube-c-d"></div>
+                    <div class="tube" id="tube-d-e"></div>
+                    <div class="tube" id="tube-e-out"></div>
+                </div>
+                <!-- hien thi be A -->
+                <div class="tank" id="tank-a">
+                    <div class="lv-water" id="lv-water-a"></div>
+                    <h2 class="title-tank">A</h2>
+                    <h2 class="percent" id="percent-a">50%</h2>
+                </div>
+                <!-- hien thi be B -->
+                <div class="tank" id="tank-b">
+                    <div class="lv-water" id="lv-water-b"></div>
+                    <h2 class="title-tank">B</h2>
+                    <h2 class="percent" id="percent-b">50%</h2>
+                </div>
+                <!-- hien thi be C -->
+                <div class="tank" id="tank-c">
+                    <div class="lv-water" id="lv-water-c"></div>
+                    <h2 class="title-tank">C</h2>
+                    <h2 class="percent" id="percent-c">50%</h2>
+                </div>
+                <!-- hien thi be D -->
+                <div class="tank" id="tank-d">
+                    <div class="lv-water" id="lv-water-d"></div>
+                    <h2 class="percent" id="percent-d">50%</h2>
+                </div>
+                <!-- hien thi be E -->
+                <div class="tank" id="tank-e">
+                    <div class="lv-water" id="lv-water-e"></div>
+                    <h2 class="percent" id="percent-e">50%</h2>
+                </div>
+            </div>
+
+            <!-- =============== CAC KHUNG BIEU DO =============== -->
+            <!-- bieu do be a -->
+            <div class="frame float hide" id="frame-chart-a">
+                <canvas class="chart" id="chart-a" width="600" height="300"></canvas>
+                <div class="container-btn-chart">
+                    <button class="btn btn-chart off" id="btn-hide-chart-a">BACK</button>
+                </div>
+            </div>
+            <!-- bieu do be b -->
+            <div class="frame float hide" id="frame-chart-b">
+                <canvas class="chart" id="chart-b" width="600" height="300"></canvas>
+                <div class="container-btn-chart">
+                    <button class="btn btn-chart off" id="btn-hide-chart-b">BACK</button>
+                </div>
+            </div>
+            <!-- bieu do be c -->
+            <div class="frame float hide" id="frame-chart-c">
+                <canvas class="chart" id="chart-c" width="600" height="300"></canvas>
+                <div class="container-btn-chart">
+                    <button class="btn btn-chart off" id="btn-hide-chart-c">BACK</button>
+                </div>
+            </div>
+    
+        </div>
+    </section>
+    
+    <script src="projecta.js"></script>
+
+</body>
+</html>

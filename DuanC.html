@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HỆ THỐNG LƯU TRỮ HỒ SƠ NHẬN DIỆN KHUÔN MẶT</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <img id="logo" src="gen-n-anh_LAB.jpg" alt="Logo" />
+      <div class="title-block">
+        <p class="subtitle">MEC-LAB THINK-MAKE-INSPIRE</p>
+        <h1>HỆ THỐNG LƯU TRỮ HỒ SƠ NHẬN DIỆN KHUÔN MẶT</h1>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <a href="index.html">Trang chủ</a>
+    <a href="duanA.html">Dự án A</a>
+    <a href="duanB.html">Dự án B</a>
+    <a href="duanC.html">Dự án C</a>
+  </nav>
+
+  <section>
+    <div class="form-container" style="display: flex; gap: 40px; justify-content: center; align-items: flex-start; flex-wrap: wrap; padding: 20px;">
+
+      <!-- NHẬP HỒ SƠ -->
+      <div class="form-left" style="flex: 1; min-width: 320px; max-width: 500px;">
+        <h2>🔹 Nhập hồ sơ</h2>
+        <input type="text" id="nameInput" placeholder="Nhập họ và tên" style="padding: 8px; width: 100%;"><br><br>
+        <select id="genderInput" style="padding: 8px; width: 100%;">
+          <option value="">Chọn giới tính</option>
+          <option value="Nam">Nam</option>
+          <option value="Nữ">Nữ</option>
+        </select><br><br>
+        <input type="date" id="dobInput" style="padding: 8px; width: 100%;"><br><br>
+
+        <h3>📸 Chụp ảnh khuôn mặt</h3>
+        <video id="webcam" autoplay playsinline width="100%" height="auto" style="border:1px solid #aaa;"></video><br>
+        <canvas id="canvas" width="300" height="225" style="display:none;"></canvas><br>
+        <button onclick="capturePhoto()">📷 Chụp ảnh</button><br>
+        <img id="photoPreview" src="" alt="Ảnh đã chụp" style="margin-top:10px; border:1px solid #ccc; width: 100%;"><br><br>
+
+        <input type="hidden" id="photoData">
+        <input type="hidden" id="oldNameInput">
+
+        <button onclick="saveProfile()" style="padding: 8px 16px;">Lưu hồ sơ</button>
+        <button onclick="loadProfile()" style="padding: 8px 16px;">Tải hồ sơ để sửa</button>
+        <button onclick="updateProfile()" style="padding: 8px 16px;">Cập nhật hồ sơ</button>
+        <button onclick="deleteProfile()" style="padding: 8px 16px; background: red; color: white;">Xóa hồ sơ</button>
+
+        <p id="saveStatus" style="color: green;"></p>
+      </div>
+
+      <!-- TRA CỨU HỒ SƠ -->
+      <div class="form-right" style="flex: 1; min-width: 320px; max-width: 500px;">
+        <h2>🔍 Tra cứu hồ sơ</h2>
+        <input type="text" id="searchInput" placeholder="Nhập từ khóa tra cứu" style="padding: 8px; width: 100%;">
+        <button onclick="searchProfile()" style="padding: 8px 16px; margin-top: 10px;">Tìm</button>
+        <p id="searchResult" style="white-space: pre-wrap; background: #f0f0f0; padding: 10px; border-radius: 6px;"></p>
+        <div id="profileDisplay" style="margin-top: 10px; padding: 10px; background: #fff; border: 1px solid #ccc; border-radius: 6px;"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+    const video = document.getElementById('webcam');
+    navigator.mediaDevices.getUserMedia({ video: true })
+      .then(stream => video.srcObject = stream)
+      .catch(err => console.error("Không mở được webcam:", err));
+
+    function capturePhoto() {
+      const canvas = document.getElementById('canvas');
+      const context = canvas.getContext('2d');
+      context.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+      const originalDataURL = canvas.toDataURL("image/jpeg");
+      document.getElementById("photoData").value = originalDataURL;
+
+      fetch("http://127.0.0.1:5000/detect_face", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ image: originalDataURL })
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.status === "found") {
+          document.getElementById("photoPreview").src = data.image;
+          alert("✅ Phát hiện khuôn mặt!");
+        } else {
+          document.getElementById("photoPreview").src = "";
+          alert("❌ Không phát hiện khuôn mặt.");
+        }
+      })
+      .catch(error => {
+        console.error("Lỗi kết nối tới YOLO server:", error);
+        alert("⚠️ Không thể kết nối tới server YOLO.");
+      });
+    }
+
+    function saveProfile() {
+      const name = document.getElementById('nameInput').value.trim();
+      const gender = document.getElementById('genderInput').value;
+      const dob = document.getElementById('dobInput').value;
+      const photoData = document.getElementById('photoData').value;
+      const saved = new Date().toLocaleString();
+
+      if (!name || !gender || !dob || !photoData) {
+        document.getElementById('saveStatus').textContent = "⚠️ Vui lòng nhập đầy đủ thông tin và chụp ảnh.";
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append("name", name);
+      formData.append("gender", gender);
+      formData.append("dob", dob);
+      formData.append("photoData", photoData);
+      formData.append("saved", saved);
+
+      fetch("save_name.php", { method: "POST", body: formData })
+        .then(res => res.text())
+        .then(msg => {
+          document.getElementById('saveStatus').textContent = msg;
+        });
+    }
+
+    function loadProfile() {
+      const name = document.getElementById('nameInput').value.trim();
+      if (!name) {
+        document.getElementById('saveStatus').textContent = "⚠️ Nhập tên để tải hồ sơ.";
+        return;
+      }
+
+      fetch('get_profile.php?name=' + encodeURIComponent(name))
+        .then(res => res.text())
+        .then(data => {
+          if (!data.includes("Họ tên:")) {
+            document.getElementById('saveStatus').textContent = "❌ Không tìm thấy hồ sơ.";
+            return;
+          }
+
+          const parts = data.split('|').map(p => p.trim());
+          const map = {};
+          parts.forEach(p => {
+            const idx = p.indexOf(':');
+            if (idx > -1) {
+              const key = p.slice(0, idx).trim();
+              const val = p.slice(idx + 1).trim();
+              map[key] = val;
+            }
+          });
+
+          document.getElementById('nameInput').value = map['Họ tên'] || '';
+          document.getElementById('genderInput').value = map['Giới tính'] || '';
+          document.getElementById('dobInput').value = map['Ngày sinh'] || '';
+          document.getElementById('oldNameInput').value = map['Họ tên'] || '';
+          if (map['Ảnh']) {
+            document.getElementById('photoPreview').src = map['Ảnh'];
+            document.getElementById('photoData').value = '';
+          }
+
+          document.getElementById('saveStatus').textContent = "📋 Đã tải hồ sơ.";
+        })
+        .catch(err => console.error(err));
+    }
+
+    function updateProfile() {
+      const oldName = document.getElementById('oldNameInput').value;
+      const name = document.getElementById('nameInput').value.trim();
+      const gender = document.getElementById('genderInput').value;
+      const dob = document.getElementById('dobInput').value;
+      const photoData = document.getElementById('photoData').value;
+      const saved = new Date().toLocaleString();
+
+      if (!oldName || !name || !gender || !dob) {
+        document.getElementById('saveStatus').textContent = "⚠️ Vui lòng nhập đầy đủ thông tin để cập nhật.";
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append("old_name", oldName);
+      formData.append("name", name);
+      formData.append("gender", gender);
+      formData.append("dob", dob);
+      formData.append("photoData", photoData);
+      formData.append("saved", saved);
+
+      fetch('update_profile.php', { method: 'POST', body: formData })
+        .then(res => res.text())
+        .then(msg => {
+          document.getElementById('saveStatus').textContent = msg;
+        });
+    }
+
+    function deleteProfile() {
+      const name = document.getElementById('nameInput').value.trim();
+      if (!name) {
+        document.getElementById('saveStatus').textContent = "⚠️ Nhập tên để xóa.";
+        return;
+      }
+
+      if (!confirm(`Bạn có chắc muốn xóa hồ sơ "${name}" không?`)) return;
+
+      fetch('delete_name.php', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body: `name=${encodeURIComponent(name)}`
+      })
+        .then(res => res.text())
+        .then(msg => {
+          document.getElementById('saveStatus').textContent = msg;
+        });
+    }
+
+  function searchProfile() {
+  const q = document.getElementById('searchInput').value.trim();
+  const display = document.getElementById('profileDisplay');
+  const resultText = document.getElementById('searchResult');
+
+  if (!q) {
+    resultText.textContent = "⚠️ Vui lòng nhập từ khóa để tra cứu.";
+    display.innerHTML = '';
+    return;
+  }
+
+  fetch('search_name.php?q=' + encodeURIComponent(q))
+    .then(res => res.text())
+    .then(data => {
+      resultText.textContent = "";
+      display.innerHTML = "";
+
+      if (data.includes("🔎")) {
+        const lines = data.split('\n').slice(1); // Bỏ dòng đầu tiêu đề
+        lines.forEach(line => {
+          const parts = line.split('|').map(p => p.trim());
+          let infoHTML = "";
+          let imageHTML = "";
+
+          parts.forEach(part => {
+            const idx = part.indexOf(':');
+            if (idx !== -1) {
+              const key = part.slice(0, idx).trim();
+              const val = part.slice(idx + 1).trim();
+
+              if (key === "Ảnh") {
+                imageHTML = `<img src="${val}" alt="Ảnh hồ sơ" style="max-width:200px; margin-top:10px; border:1px solid #ccc;">`;
+              } else {
+                infoHTML += `<p><strong>${key}:</strong> ${val}</p>`;
+              }
+            }
+          });
+
+          display.innerHTML += `
+            <div style="margin-bottom:20px; background:#f9f9f9; padding:10px; border:1px solid #ddd; border-radius:6px;">
+              ${infoHTML}
+              ${imageHTML}
+            </div>
+          `;
+        });
+      } else {
+        resultText.textContent = "❌ Không tìm thấy hồ sơ.";
+      }
+    })
+    .catch(error => {
+      console.error("Lỗi khi tra cứu:", error);
+      resultText.textContent = "⚠️ Có lỗi xảy ra khi tra cứu.";
+    });
+}
+
+  </script>
+</body>
+</html>
